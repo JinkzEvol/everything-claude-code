@@ -62,6 +62,7 @@
 | Command | What it does |
 |---------|-------------|
 | `/plan` | Implementation plan with risk assessment |
+| `/mcp-design-review` | Review an MCP tool or server design for protocol, transport, auth, schema, and deployment risks |
 | `/multi-plan` | Multi-model collaborative planning |
 | `/multi-workflow` | Multi-model collaborative development |
 | `/multi-backend` | Backend-focused multi-model development |
@@ -148,6 +149,7 @@
 
 ```
 Starting a new feature?         → /plan first, then /tdd
+Designing or reviewing MCP?     → /mcp-design-review
 Code just written?              → /code-review
 Build broken?                   → /build-fix
 Need live docs?                 → /docs <library>

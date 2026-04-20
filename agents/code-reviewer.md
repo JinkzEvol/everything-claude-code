@@ -221,6 +221,17 @@ When available, also check project-specific conventions from `CLAUDE.md` or proj
 - Error handling patterns (custom error classes, error boundaries)
 - State management conventions (Zustand, Redux, Context)
 
+## MCP Review Addendum
+
+When reviewing MCP tool or MCP server changes, load `mcp-tool-designer` and check for:
+
+- transport choice matching the intended client
+- explicit `initialize` and notification handling
+- malformed JSON and auth failure behavior
+- schema-to-contract mapping correctness
+- staging or migration drift compatibility
+- evidence of a real SDK smoke test, not only raw HTTP success
+
 Adapt your review to the project's established patterns. When in doubt, match what the rest of the codebase does.
 
 ## v1.8 AI-Generated Code Review Addendum
