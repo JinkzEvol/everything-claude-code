@@ -1,17 +1,41 @@
 ---
-description: Restate requirements, assess risks, and create step-by-step implementation plan. WAIT for user CONFIRM before touching any code.
+description: Restate requirements, assess risks, create step-by-step implementation plan with deliverable tracking and acceptance evidence. WAIT for user CONFIRM before touching any code.
 ---
 
 # Plan Command
 
-This command invokes the **planner** agent to create a comprehensive implementation plan before writing any code.
+This command invokes the **planner** agent to create a comprehensive implementation plan with deliverable tracking, acceptance evidence, and critical control points.
 
 ## What This Command Does
 
 1. **Restate Requirements** - Clarify what needs to be built
 2. **Identify Risks** - Surface potential issues and blockers
-3. **Create Step Plan** - Break down implementation into phases
-4. **Wait for Confirmation** - MUST receive user approval before proceeding
+3. **Track Assumptions** - Log unresolved assumptions with owners
+4. **Create Step Plan** - Break down implementation into phases with CCPs
+5. **Define Acceptance Evidence** - Each deliverable gets a verifiable "done" criterion
+6. **Insert Control Points** - Add `@phase-implementation-assess` gates at key milestones
+7. **Wait for Confirmation** - MUST receive user approval before proceeding
+
+## Key Improvement: Deliverable Status Tracking
+
+Every deliverable in the plan is tracked through these states:
+- **SPEC COMPLETE** — Requirements defined, not yet coded
+- **CODE COMPLETE** — Code written and compiles
+- **RUNTIME VERIFIED** — Code runs correctly in target environment
+- **TEST VERIFIED** — Tests exist, execute, and pass
+- **HANDOFF READY** — Stable enough for downstream consumers
+
+**Rule**: File presence alone is never enough to claim CODE COMPLETE. The file must compile. Phase completion cannot be declared from file counts alone.
+
+## Key Improvement: Critical Control Points
+
+Plans include CCP gates where `@phase-implementation-assess` should be invoked:
+- After migrations → CCP-1
+- After worker contracts → CCP-2
+- After outbox wiring → CCP-3
+- After routing → CCP-4
+- After tests written → CCP-5
+- Before phase transition → CCP-6 (full gate)
 
 ## When to Use
 
@@ -22,90 +46,19 @@ Use `/plan` when:
 - Multiple files/components will be affected
 - Requirements are unclear or ambiguous
 
-## How It Works
-
-The planner agent will:
-
-1. **Analyze the request** and restate requirements in clear terms
-2. **Break down into phases** with specific, actionable steps
-3. **Identify dependencies** between components
-4. **Assess risks** and potential blockers
-5. **Estimate complexity** (High/Medium/Low)
-6. **Present the plan** and WAIT for your explicit confirmation
-
-## Example Usage
-
-```
-User: /plan I need to add real-time notifications when markets resolve
-
-Agent (planner):
-# Implementation Plan: Real-Time Market Resolution Notifications
-
-## Requirements Restatement
-- Send notifications to users when markets they're watching resolve
-- Support multiple notification channels (in-app, email, webhook)
-- Ensure notifications are delivered reliably
-- Include market outcome and user's position result
-
-## Implementation Phases
-
-### Phase 1: Database Schema
-- Add notifications table with columns: id, user_id, market_id, type, status, created_at
-- Add user_notification_preferences table for channel preferences
-- Create indexes on user_id and market_id for performance
-
-### Phase 2: Notification Service
-- Create notification service in lib/notifications.ts
-- Implement notification queue using BullMQ/Redis
-- Add retry logic for failed deliveries
-- Create notification templates
-
-### Phase 3: Integration Points
-- Hook into market resolution logic (when status changes to "resolved")
-- Query all users with positions in market
-- Enqueue notifications for each user
-
-### Phase 4: Frontend Components
-- Create NotificationBell component in header
-- Add NotificationList modal
-- Implement real-time updates via Supabase subscriptions
-- Add notification preferences page
-
-## Dependencies
-- Redis (for queue)
-- Email service (SendGrid/Resend)
-- Supabase real-time subscriptions
-
-## Risks
-- HIGH: Email deliverability (SPF/DKIM required)
-- MEDIUM: Performance with 1000+ users per market
-- MEDIUM: Notification spam if markets resolve frequently
-- LOW: Real-time subscription overhead
-
-## Estimated Complexity: MEDIUM
-- Backend: 4-6 hours
-- Frontend: 3-4 hours
-- Testing: 2-3 hours
-- Total: 9-13 hours
-
-**WAITING FOR CONFIRMATION**: Proceed with this plan? (yes/no/modify)
-```
-
 ## Important Notes
 
-**CRITICAL**: The planner agent will **NOT** write any code until you explicitly confirm the plan with "yes" or "proceed" or similar affirmative response.
-
-If you want changes, respond with:
-- "modify: [your changes]"
-- "different approach: [alternative]"
-- "skip phase 2 and do phase 3 first"
+**CRITICAL**: The planner agent will **NOT** write any code until you explicitly confirm the plan.
 
 ## Integration with Other Commands
 
 After planning:
 - Use `/tdd` to implement with test-driven development
+- Use `@phase-implementation-assess CCP-N` at each control point
 - Use `/build-fix` if build errors occur
 - Use `/code-review` to review completed implementation
+- Use `/quality-gate` before declaring a phase complete
+- Use `/verify` to check overall health
 
 ## Related Agents
 
